@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AG Consulting | Built For Matt Purcell</title>
+<style>
+  :root {
+    --black: #000000;
+    --surface: #0A0A0F;
+    --surface-2: #101018;
+    --gold-1: #D4A84B;
+    --gold-2: #B8922E;
+    --gold-flat: #C9973A;
+    --white: #FFFFFF;
+    --grey: #9A9AA5;
+    --grey-dim: #6A6A75;
+    --border: rgba(255,255,255,0.10);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-weight: 400;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  h1, h2, h3, h4 {
+    font-family: 'Inter', 'Open Sans', sans-serif;
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+  }
+  .gold {
+    background: linear-gradient(135deg, var(--gold-1), var(--gold-2));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: var(--gold-flat);
+  }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 22px; }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    padding: 16px 22px;
+    background: rgba(0,0,0,0.6);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-inner { max-width: 1080px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; }
+  .logo { font-weight: 800; font-size: 20px; letter-spacing: 0.02em; }
+  .logo .ag { background: linear-gradient(135deg, var(--gold-1), var(--gold-2)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+  .logo .co { color: var(--white); font-weight: 800; margin-left: 6px; font-size: 13px; letter-spacing: 0.18em; vertical-align: middle; }
+  .nav-cta {
+    font-size: 13px; font-weight: 700; text-decoration: none; color: var(--black);
+    background: linear-gradient(135deg, var(--gold-1), var(--gold-2));
+    padding: 9px 18px; border-radius: 8px;
+    transition: transform .2s ease, box-shadow .2s ease;
+  }
+  .nav-cta:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(201,151,58,0.35); }
+
+  /* HERO */
+  header.hero {
+    padding: 150px 0 70px;
+    background:
+      radial-gradient(900px 500px at 50% -10%, rgba(201,151,58,0.14), transparent 60%),
+      linear-gradient(180deg, var(--black), var(--surface));
+    text-align: center;
+  }
+  .eyebrow {
+    display: inline-block;
+    font-size: 13px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase;
+    color: var(--gold-flat);
+    border: 1px solid rgba(201,151,58,0.4);
+    padding: 7px 16px; border-radius: 100px;
+    margin-bottom: 26px;
+  }
+  .wordmarks {
+    display: flex; align-items: center; justify-content: center; gap: 22px; flex-wrap: wrap;
+    margin-bottom: 22px;
+  }
+  .wm { font-size: clamp(28px, 6vw, 54px); font-weight: 800; letter-spacing: -0.02em; }
+  .wm.x { color: var(--grey-dim); font-size: clamp(20px, 4vw, 34px); font-weight: 300; }
+  header.hero p.sub {
+    color: var(--grey); font-size: clamp(15px, 2.4vw, 19px); max-width: 640px; margin: 0 auto;
+  }
+
+  /* STATS */
+  .stats {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
+    margin-top: 56px;
+  }
+  .stat {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 26px 14px;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+  .stat .num { font-size: clamp(30px, 6vw, 46px); font-weight: 800; }
+  .stat .lbl { font-size: 12px; color: var(--grey); text-transform: uppercase; letter-spacing: 0.08em; margin-top: 6px; }
+
+  section { padding: 64px 0; }
+  .sec-head { text-align: center; margin-bottom: 44px; }
+  .sec-head .tag { font-size: 12px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold-flat); }
+  .sec-head h2 { font-size: clamp(26px, 4.5vw, 40px); margin-top: 12px; }
+  .sec-head p { color: var(--grey); max-width: 600px; margin: 14px auto 0; font-size: 16px; }
+
+  /* ACCORDION */
+  .acc-item {
+    background: rgba(255,255,255,0.035);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    margin-bottom: 16px;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 14px 40px rgba(0,0,0,0.5);
+    overflow: hidden;
+    transition: border-color .25s ease;
+  }
+  .acc-item.open { border-color: rgba(201,151,58,0.45); }
+  .acc-head {
+    display: flex; align-items: center; gap: 16px;
+    padding: 22px 24px; cursor: pointer; user-select: none;
+  }
+  .acc-num {
+    flex-shrink: 0;
+    width: 38px; height: 38px; border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 800; font-size: 15px; color: var(--black);
+    background: linear-gradient(135deg, var(--gold-1), var(--gold-2));
+  }
+  .acc-title { flex: 1; font-size: clamp(16px, 2.6vw, 20px); font-weight: 800; }
+  .acc-sub { font-size: 13px; color: var(--grey); font-weight: 400; margin-top: 3px; display: block; }
+  .acc-icon { flex-shrink: 0; color: var(--gold-flat); font-size: 24px; transition: transform .3s ease; line-height: 1; }
+  .acc-item.open .acc-icon { transform: rotate(45deg); }
+  .acc-body { max-height: 0; overflow: hidden; transition: max-height .4s ease; }
+  .acc-body-inner { padding: 0 24px 26px; color: var(--grey); font-size: 15px; }
+  .acc-body-inner p { margin-bottom: 14px; }
+  .acc-body-inner strong { color: var(--white); }
+
+  .pill-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 18px; }
+  .pill { font-size: 12px; font-weight: 600; color: var(--gold-flat); border: 1px solid rgba(201,151,58,0.35); padding: 5px 12px; border-radius: 100px; }
+
+  .mini-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--gold-flat);
+    border-radius: 10px;
+    padding: 16px 18px; margin-bottom: 12px;
+  }
+  .mini-card .mc-name { font-weight: 800; color: var(--white); font-size: 15px; }
+  .mini-card .mc-head { color: var(--gold-flat); font-style: italic; font-size: 14px; margin-top: 4px; }
+  .mini-card .mc-body { color: var(--grey); font-size: 14px; margin-top: 8px; }
+  .mini-card .mc-cta { color: var(--white); font-weight: 700; font-size: 13px; margin-top: 10px; }
+
+  .steplist { list-style: none; margin-top: 6px; }
+  .steplist li { position: relative; padding-left: 30px; margin-bottom: 12px; color: var(--grey); }
+  .steplist li:before {
+    content: ""; position: absolute; left: 0; top: 8px;
+    width: 9px; height: 9px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--gold-1), var(--gold-2));
+  }
+  .steplist li strong { color: var(--white); }
+
+  .inline-btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    margin-top: 14px;
+    text-decoration: none; color: var(--black); font-weight: 700; font-size: 14px;
+    background: linear-gradient(135deg, var(--gold-1), var(--gold-2));
+    padding: 12px 22px; border-radius: 10px;
+    transition: transform .2s ease, box-shadow .2s ease;
+  }
+  .inline-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(201,151,58,0.35); }
+
+  /* PROCESS */
+  .proc-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+  .proc-card {
+    background: rgba(255,255,255,0.035);
+    border: 1px solid var(--border);
+    border-radius: 16px; padding: 26px 22px;
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  }
+  .proc-card .pn { font-size: 13px; font-weight: 800; color: var(--gold-flat); letter-spacing: 0.1em; }
+  .proc-card h3 { font-size: 18px; margin: 10px 0 8px; }
+  .proc-card p { color: var(--grey); font-size: 14px; }
+
+  /* CTA */
+  .cta-sec {
+    text-align: center;
+    background:
+      radial-gradient(700px 400px at 50% 120%, rgba(201,151,58,0.16), transparent 60%),
+      var(--surface);
+    border-top: 1px solid var(--border);
+    border-radius: 28px;
+    margin: 30px 0 0;
+    padding: 70px 24px;
+  }
+  .cta-sec h2 { font-size: clamp(28px, 5vw, 44px); }
+  .cta-sec p { color: var(--grey); max-width: 560px; margin: 18px auto 30px; font-size: 17px; }
+  .big-btn {
+    display: inline-block; text-decoration: none; color: var(--black); font-weight: 800; font-size: 17px;
+    background: linear-gradient(135deg, var(--gold-1), var(--gold-2));
+    padding: 18px 40px; border-radius: 12px;
+    transition: transform .2s ease, box-shadow .2s ease;
+  }
+  .big-btn:hover { transform: translateY(-3px); box-shadow: 0 16px 44px rgba(201,151,58,0.4); }
+
+  footer { text-align: center; padding: 50px 22px 40px; color: var(--grey-dim); font-size: 13px; }
+  footer .logo { font-size: 16px; margin-bottom: 10px; }
+
+  /* REVEAL */
+  .reveal { opacity: 0; transform: translateY(26px); transition: opacity .7s ease, transform .7s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+
+  @media (max-width: 720px) {
+    .stats { grid-template-columns: 1fr; }
+    .proc-grid { grid-template-columns: 1fr; }
+    .wordmarks { gap: 14px; }
+    .nav-cta { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <div class="logo"><span class="ag">AG</span><span class="co">CONSULTING</span></div>
+    <a class="nav-cta" href="https://calendly.com/ag-copy/call-with-andrei">Book a call</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="eyebrow reveal">Built Exclusively For Matt Purcell</span>
+    <div class="wordmarks reveal">
+      <span class="wm"><span class="gold">AG</span> Consulting</span>
+      <span class="wm x">x</span>
+      <span class="wm">MATT PURCELL</span>
+    </div>
+    <p class="sub reveal">A complete high-ticket offer and marketing package created specifically for your business.</p>
+
+    <div class="stats">
+      <div class="stat reveal">
+        <div class="num"><span class="count gold" data-target="6">0</span><span class="gold">+</span></div>
+        <div class="lbl">Hours of Research</div>
+      </div>
+      <div class="stat reveal">
+        <div class="num"><span class="count gold" data-target="7">0</span></div>
+        <div class="lbl">Custom Deliverables</div>
+      </div>
+      <div class="stat reveal">
+        <div class="num"><span class="count gold" data-target="2">0</span></div>
+        <div class="lbl">Live Pages</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="tag">The Package</div>
+      <h2>Everything we built for you</h2>
+      <p>Tap any section to open it. This is the full body of work, start to finish.</p>
+    </div>
+
+    <!-- 1 RESEARCH -->
+    <div class="acc-item reveal">
+      <div class="acc-head" onclick="toggle(this)">
+        <div class="acc-num">1</div>
+        <div class="acc-title">Research Snapshot<span class="acc-sub">The single biggest lever on a 177K personal brand</span></div>
+        <div class="acc-icon">+</div>
+      </div>
+      <div class="acc-body"><div class="acc-body-inner">
+        <p>You have <strong>177K on Instagram</strong> following you for personal branding, plus serious authority: TED-X, national TV, campaigns for Ford, Xero and LG, Sydney Young Entrepreneur of the Year 2023, the KYU Media agency, and a Business Academy with Janine Allis.</p>
+        <p>But here is the gap. The only things your audience can actually buy are a cheap media-training course or the full KYU agency retainer. There is <strong>no high-ticket coaching tier in between</strong>, where you personally take founders and professionals through your method. That missing middle is the biggest unmonetized lever on a personal brand this size.</p>
+        <p>Three gaps we found:</p>
+        <ul class="steplist">
+          <li><strong>No high-ticket coaching tier.</strong> Nothing sits between the cheap course and the full agency.</li>
+          <li><strong>No named, productized method</strong> on the site. Your process is in your head, not packaged.</li>
+          <li><strong>No VSL or application funnel.</strong> Offers are scattered across the agency, the academy, media training and Social Kung Fu, with no clean ladder.</li>
+        </ul>
+      </div></div>
+    </div>
+
+    <!-- 2 OFFER -->
+    <div class="acc-item reveal">
+      <div class="acc-head" onclick="toggle(this)">
+        <div class="acc-num">2</div>
+        <div class="acc-title">The High-Ticket Offer: The Sensei Mastermind<span class="acc-sub">The KYU method, productized into a premium program</span></div>
+        <div class="acc-icon">+</div>
+      </div>
+      <div class="acc-body"><div class="acc-body-inner">
+        <p>A 6 to 12 month group coaching program for founders, execs, coaches and professionals who are successful in business but invisible as a person.</p>
+        <p><strong>Promise:</strong> build a personal brand that makes you the obvious choice, so clients, media and opportunities come to you.</p>
+        <p><strong>Mechanism: The Sensei System.</strong></p>
+        <ul class="steplist">
+          <li><strong>Define Your Brand Identity.</strong></li>
+          <li><strong>Create Content That Builds Authority.</strong></li>
+          <li><strong>Turn Attention Into Opportunities.</strong></li>
+        </ul>
+        <p><strong>The stack:</strong> months of coaching, the system, live brand reviews, a founder community, media training bundled in, and templates. Application-based and premium.</p>
+        <p>It sits cleanly between your cheap media-training course and the full agency, the rung your ladder is missing.</p>
+      </div></div>
+    </div>
+
+    <!-- 3 ANGLES -->
+    <div class="acc-item reveal">
+      <div class="acc-head" onclick="toggle(this)">
+        <div class="acc-num">3</div>
+        <div class="acc-title">Campaign Angles<span class="acc-sub">Five ways to position the offer to your audience</span></div>
+        <div class="acc-icon">+</div>
+      </div>
+      <div class="acc-body"><div class="acc-body-inner">
+        <div class="mini-card"><div class="mc-name">1. Invisible Expert</div><div class="mc-head">"You're great at what you do and nobody knows it. That's a brand problem, not a skill problem."</div></div>
+        <div class="mini-card"><div class="mc-name">2. Attention Is Not the Goal</div><div class="mc-head">"Likes don't pay. Opportunities do. Most personal brands never make the jump."</div></div>
+        <div class="mini-card"><div class="mc-name">3. Sound Like Nobody Else</div><div class="mc-head">"You're posting like everyone else, so you blend in like everyone else."</div></div>
+        <div class="mini-card"><div class="mc-name">4. Between the Course and the Agency</div><div class="mc-head">"You don't need a cheap course or a full agency. You need the method and my eyes on your brand."</div></div>
+        <div class="mini-card"><div class="mc-name">5. The Sensei Method</div><div class="mc-head">"I built personal brands for Australia's biggest names. Here's the system."</div></div>
+      </div></div>
+    </div>
+
+    <!-- 4 ADS -->
+    <div class="acc-item reveal">
+      <div class="acc-head" onclick="toggle(this)">
+        <div class="acc-num">4</div>
+        <div class="acc-title">Ad Script Concepts<span class="acc-sub">Three hooks, three angles of attack</span></div>
+        <div class="acc-icon">+</div>
+      </div>
+      <div class="acc-body"><div class="acc-body-inner">
+        <div class="pill-row"><span class="pill">Direct Response</span><span class="pill">Proof-Led</span><span class="pill">Value-First</span></div>
+        <div class="mini-card">
+          <div class="mc-name">Direct Response</div>
+          <div class="mc-head">"If you're successful in business but invisible as a person, this is for you."</div>
+          <div class="mc-body">You built a real business, but online you sound like everyone else, so the right people walk past you. The Sensei System fixes the brand, not the skill. We define who you are, build content that proves your authority, and turn that attention into real opportunities.</div>
+          <div class="mc-cta">CTA: Apply for the Sensei Mastermind.</div>
+        </div>
+        <div class="mini-card">
+          <div class="mc-name">Proof-Led</div>
+          <div class="mc-head">"TED-X, national TV, and personal brands for Australia's top names. Here's what they all have in common."</div>
+          <div class="mc-body">They stopped posting at random and ran a system. The same system I now run with a small group of founders and professionals. Three steps: identity, authority content, opportunities. That is the whole game.</div>
+          <div class="mc-cta">CTA: See if you qualify for the Mastermind.</div>
+        </div>
+        <div class="mini-card">
+          <div class="mc-name">Value-First</div>
+          <div class="mc-head">"Likes don't pay. Opportunities do. Here's why most personal brands never make that jump."</div>
+          <div class="mc-body">They chase reach instead of building authority, so the audience grows while the bank account stays flat. The fix is a method that points every post at a business outcome. I teach it inside the Sensei Mastermind.</div>
+          <div class="mc-cta">CTA: Watch the breakdown and apply.</div>
+        </div>
+      </div></div>
+    </div>
+
+    <!-- 5 LANDING -->
+    <div class="acc-item reveal">
+      <div class="acc-head" onclick="toggle(this)">
+        <div class="acc-num">5</div>
+        <div class="acc-title">Landing Page Preview<span class="acc-sub">A live sales page in your brand</span></div>
+        <div class="acc-icon">+</div>
+      </div>
+      <div class="acc-body"><div class="acc-body-inner">
+        <p>We built a full Sensei Mastermind sales page in your bold black, white and red brand. It opens on the Invisible Expert problem, walks through the Sensei System as the mechanism, stacks the offer, layers your proof (TED-X, national TV, Ford, Xero, LG and the award-winning agency), and closes on an application, not a checkout.</p>
+        <p>It is live right now, not a mockup.</p>
+        <a class="inline-btn" href="https://andrei170.github.io/matt-purcell-landing/">View the live sales page &rarr;</a>
+      </div></div>
+    </div>
+
+    <!-- 6 VSL -->
+    <div class="acc-item reveal">
+      <div class="acc-head" onclick="toggle(this)">
+        <div class="acc-num">6</div>
+        <div class="acc-title">VSL Outline<span class="acc-sub">Six beats from hook to application</span></div>
+        <div class="acc-icon">+</div>
+      </div>
+      <div class="acc-body"><div class="acc-body-inner">
+        <ul class="steplist">
+          <li><strong>Hook.</strong> You're great at what you do and nobody knows it. That's a brand problem.</li>
+          <li><strong>Problem.</strong> Posting randomly, sounding like everyone else, growing an audience that doesn't convert.</li>
+          <li><strong>Mechanism.</strong> The three steps: identity, authority content, opportunities.</li>
+          <li><strong>Credibility.</strong> TED-X, national TV, Ford, Xero, LG, and an award-winning agency.</li>
+          <li><strong>Offer.</strong> The Sensei Mastermind stack, laid out in full.</li>
+          <li><strong>CTA.</strong> Application-only. The right people raise their hand.</li>
+        </ul>
+      </div></div>
+    </div>
+
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="tag">How We Build It</div>
+      <h2>From method to machine</h2>
+      <p>Done-for-you, run by one operator who owns the whole build.</p>
+    </div>
+    <div class="proc-grid">
+      <div class="proc-card reveal">
+        <div class="pn">STEP 01</div>
+        <h3>Productize your method</h3>
+        <p>We turn what you already do into a named program and a clean high-ticket offer: the Sensei Mastermind.</p>
+      </div>
+      <div class="proc-card reveal">
+        <div class="pn">STEP 02</div>
+        <h3>Build the funnel and tech</h3>
+        <p>Sales page, application, VSL, and the email plus SMS follow-up. Every piece wired together.</p>
+      </div>
+      <div class="proc-card reveal">
+        <div class="pn">STEP 03</div>
+        <h3>Drive your audience in</h3>
+        <p>We point your 177K Instagram and 22K following at the offer, so warm attention turns into applications.</p>
+      </div>
+      <div class="proc-card reveal">
+        <div class="pn">STEP 04</div>
+        <h3>You coach, we run the machine</h3>
+        <p>You do what only you can do. We handle the rest, end to end.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-bottom:90px;">
+  <div class="wrap">
+    <div class="cta-sec reveal">
+      <h2>Ready to build this <span class="gold">for real?</span></h2>
+      <p>Everything above was built specifically for you, Matt. Imagine what we'd do with full access to your audience.</p>
+      <a class="big-btn" href="https://calendly.com/ag-copy/call-with-andrei">Book a call with Andrei</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="logo"><span class="ag gold">AG</span><span class="co">CONSULTING</span></div>
+  <div>Built exclusively for Matt Purcell.</div>
+</footer>
+
+<script>
+  function toggle(head) {
+    var item = head.parentElement;
+    var body = head.nextElementSibling;
+    var isOpen = item.classList.contains('open');
+    document.querySelectorAll('.acc-item').forEach(function(it){
+      it.classList.remove('open');
+      it.querySelector('.acc-body').style.maxHeight = null;
+    });
+    if (!isOpen) {
+      item.classList.add('open');
+      body.style.maxHeight = body.scrollHeight + 'px';
+    }
+  }
+
+  // Scroll reveal
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+
+  // Count-up
+  function runCount(el) {
+    var target = parseInt(el.getAttribute('data-target'), 10);
+    var start = null, dur = 1100;
+    function step(ts) {
+      if (!start) start = ts;
+      var p = Math.min((ts - start) / dur, 1);
+      el.textContent = Math.floor(p * target);
+      if (p < 1) requestAnimationFrame(step);
+      else el.textContent = target;
+    }
+    requestAnimationFrame(step);
+  }
+  var statObs = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if (e.isIntersecting) { runCount(e.target); statObs.unobserve(e.target); }
+    });
+  }, { threshold: 0.5 });
+  document.querySelectorAll('.count').forEach(function(el){ statObs.observe(el); });
+</script>
+
+</body>
+</html>
